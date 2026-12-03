@@ -86,6 +86,10 @@ function ProductosAxios() {
         </div>
       ) : error ? (
         <div className="estado estado--error">⚠️ {error}</div>
+      ) : productosFiltrados.length === 0 ? (
+        <p className="estado">
+          No hay alimentos que coincidan con "{busqueda}".
+        </p>
       ) : (
         <div className="grilla">
           {productosFiltrados.map((producto) => (
