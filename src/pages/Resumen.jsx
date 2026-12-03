@@ -1,12 +1,4 @@
-// ============================================================
-// Resumen.jsx — RESUMEN DE LA COMPRA
-// Ruta: /compras/resumen (hija de SectionCompras)
-//
-// - Calcula totales a partir del estado global (Zustand).
-// - useState local para el mensaje de "compra finalizada".
-// - useEffect para ocultar ese mensaje después de 4 segundos
-//   (temporizador con función de limpieza).
-// ============================================================
+
 import { useState, useEffect } from 'react';
 
 import { useCarritoStore } from '../store/useCarritoStore.js';
@@ -20,13 +12,13 @@ function Resumen() {
 
   const [mensaje, setMensaje] = useState('');
 
-  // ---------- CÁLCULOS (derivados del estado) ----------
+  // CÁLCULOS (derivados del estado) 
   const unidades = productos.reduce((acc, p) => acc + p.cantidad, 0);
   const subtotal = productos.reduce((acc, p) => acc + p.precio * p.cantidad, 0);
   const envio = productos.length > 0 ? COSTO_ENVIO : 0;
   const total = subtotal + envio;
 
-  // ---------- EFECTO: borrar el mensaje a los 4 s ----------
+  // EFECTO: borrar el mensaje a los 4 s 
   useEffect(() => {
     if (!mensaje) return; // si no hay mensaje, no hacemos nada
 

@@ -1,11 +1,4 @@
-// ============================================================
-// Carrito.jsx — CARRITO DE COMPRAS (Zustand)
-// Ruta: /compras (index de SectionCompras)
-//
-// Lee los productos del store y usa sus acciones:
-//   sumarCantidad (+), restarCantidad (−), eliminarProducto (🗑)
-// No recibe props: todo sale del estado global.
-// ============================================================
+
 import { useNavigate } from 'react-router-dom';
 
 import { useCarritoStore } from '../store/useCarritoStore.js';

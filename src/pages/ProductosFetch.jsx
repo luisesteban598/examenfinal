@@ -9,7 +9,7 @@ import { useCarritoStore } from '../store/useCarritoStore.js';
 import { formatearPrecio, normalizarTexto } from '../utils/formato.js';
 
 function ProductosFetch() {
-  // ---------- ESTADOS LOCALES ----------
+  // ESTADOS LOCALES 
   const [productos, setProductos] = useState([]); // datos de la API
   const [cargando, setCargando] = useState(true); // ¿está cargando?
   const [error, setError] = useState(null); // mensaje de error
@@ -17,10 +17,10 @@ function ProductosFetch() {
   const [ordenPrecio, setOrdenPrecio] = useState('original');
   const [intento, setIntento] = useState(0);
 
-  // ---------- ESTADO GLOBAL (Zustand) ----------
+  // ESTADO GLOBAL (Zustand) 
   const agregarProducto = useCarritoStore((state) => state.agregarProducto);
 
-  // ---------- EFECTO: PETICIÓN A LA API ----------
+  //  EFECTO: PETICIÓN A LA API 
   // El arreglo vacío [] significa: "ejecútalo solo al montar".
   useEffect(() => {
     // AbortController permite CANCELAR la petición si el usuario
@@ -76,7 +76,7 @@ function ProductosFetch() {
     return () => controlador.abort();
   }, [intento]);
 
-  // ---------- FILTRO DEL BUSCADOR ----------
+  // FILTRO DEL BUSCADOR 
   // No necesita otro estado: se calcula en cada render.
   const productosFiltrados = productos.filter((p) =>
     normalizarTexto(p.titulo).includes(normalizarTexto(busqueda))
@@ -88,7 +88,7 @@ function ProductosFetch() {
     productosOrdenados.sort((a, b) => b.precio - a.precio);
   }
 
-  // ---------- RENDER CONDICIONAL ----------
+  //  RENDER CONDICIONAL 
   if (cargando) {
     return (
       <div className="estado estado--cargando">

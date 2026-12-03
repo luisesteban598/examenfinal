@@ -10,7 +10,7 @@ import { useCarritoStore } from '../store/useCarritoStore.js';
 import { formatearPrecio, normalizarTexto } from '../utils/formato.js';
 
 function ProductosAxios() {
-  // ---------- ESTADOS LOCALES ----------
+  //ESTADOS LOCALES 
   const [productos, setProductos] = useState([]);
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState(null);
@@ -20,7 +20,7 @@ function ProductosAxios() {
   // ---------- ESTADO GLOBAL (Zustand) ----------
   const agregarProducto = useCarritoStore((state) => state.agregarProducto);
 
-  // ---------- EFECTO: carga productos de mercado ----------
+  //  EFECTO: carga productos de mercado 
   useEffect(() => {
     const controlador = new AbortController();
 

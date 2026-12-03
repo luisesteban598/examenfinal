@@ -1,13 +1,5 @@
-/* ============================================================
-   index.css — ESTILOS GLOBALES EN CSS PURO
-   - Todos los colores en HEXADECIMAL (#RRGGBB).
-   - Estados visuales: :hover, :active, :focus-visible, :disabled,
-     clases de estado (--activo, .active de NavLink) y estados de
-     la interfaz (cargando, error, vacío, éxito).
-   - Sin frameworks: Flexbox y Grid.
-   ============================================================ */
 
-/* ---------- 1. PALETA (variables con valores hexadecimales) ---------- */
+
 :root {
   --verde-900: #134E4A;
   --verde-700: #0F766E; /* color principal */

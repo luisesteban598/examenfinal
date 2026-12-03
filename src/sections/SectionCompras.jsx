@@ -1,14 +1,4 @@
-// ============================================================
-// SectionCompras.jsx — SECTION 2
-// Ruta PADRE (/compras) con:
-//  - Imagen de portada.
-//  - Pestañas con <NavLink> hacia sus rutas hijas.
-//  - <Outlet/> donde se pinta:
-//      /compras          -> Carrito
-//      /compras/resumen  -> Resumen
-// También lee de Zustand cuántos productos distintos hay,
-// para mostrarlo en la pestaña (sin props).
-// ============================================================
+
 import { NavLink, Outlet } from 'react-router-dom';
 
 import banner from '../assets/banner-compras.svg';

@@ -24,13 +24,13 @@ function App() {
         {/* index = lo que se muestra en "/" exactamente */}
         <Route index element={<Inicio />} />
 
-        {/* ---------- SECTION 1: CATÁLOGO ---------- */}
+        {/* SECTION 1: CATÁLOGO */}
         <Route path="catalogo" element={<SectionCatalogo />}>
           <Route index element={<ProductosFetch />} />
           <Route path="axios" element={<ProductosAxios />} />
         </Route>
 
-        {/* ---------- SECTION 2: COMPRAS ---------- */}
+        {/* SECTION 2: COMPRAS */}
         <Route path="compras" element={<SectionCompras />}>
           <Route index element={<Carrito />} />
           <Route path="resumen" element={<Resumen />} />

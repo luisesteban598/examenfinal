@@ -1,7 +1,7 @@
 {
-  "name": "market-react",
+  "name": "friti valle",
   "version": "1.0.0",
-  "description": "Taller SENA: Market en React + Vite con React Router, Fetch, Axios y Zustand",
+  
   "scripts": {
     "dev": "vite",
     "build": "vite build",
