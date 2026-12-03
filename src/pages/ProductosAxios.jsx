@@ -7,13 +7,14 @@ import {
   ENDPOINT_PRODUCTOS_ALIMENTOS,
 } from '../services/apiDummy.js';
 import { useCarritoStore } from '../store/useCarritoStore.js';
-import { formatearPrecio } from '../utils/formato.js';
+import { formatearPrecio, normalizarTexto } from '../utils/formato.js';
 
 function ProductosAxios() {
   // ---------- ESTADOS LOCALES ----------
   const [productos, setProductos] = useState([]);
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState(null);
+  const [busqueda, setBusqueda] = useState('');
   // ---------- ESTADO GLOBAL (Zustand) ----------
   const agregarProducto = useCarritoStore((state) => state.agregarProducto);
 
@@ -57,6 +58,10 @@ function ProductosAxios() {
     return () => controlador.abort();
   }, []);
 
+  const productosFiltrados = productos.filter((producto) =>
+    normalizarTexto(producto.titulo).includes(normalizarTexto(busqueda))
+  );
+
   return (
     <div>
       <div className="catalogo__barra">
@@ -64,6 +69,13 @@ function ProductosAxios() {
           Productos de mercado{' '}
           <span className="etiqueta etiqueta--axios">Axios</span>
         </h2>
+        <input
+          type="search"
+          className="buscador"
+          placeholder="Buscar alimento..."
+          value={busqueda}
+          onChange={(e) => setBusqueda(e.target.value)}
+        />
       </div>
 
       {/* Render condicional con operadores ternarios */}
@@ -76,7 +88,7 @@ function ProductosAxios() {
         <div className="estado estado--error">⚠️ {error}</div>
       ) : (
         <div className="grilla">
-          {productos.map((producto) => (
+          {productosFiltrados.map((producto) => (
             <article key={producto.id} className="tarjeta">
               <div className="tarjeta__imagen">
                 <img src={producto.imagen} alt={producto.titulo} loading="lazy" />
