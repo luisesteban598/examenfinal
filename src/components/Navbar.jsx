@@ -16,9 +16,9 @@ import { useNavigate, useLocation } from 'react-router-dom';
 //  - exacta: false -> activo también en sus sub-rutas (/catalogo/axios)
 const BOTONES = [
   { texto: 'Inicio', icono: '🏠', ruta: '/', exacta: true },
-  { texto: 'Catálogo', icono: '🛍️', ruta: '/catalogo', exacta: false },
-  { texto: 'Carrito', icono: '🛒', ruta: '/compras', exacta: true },
-  { texto: 'Resumen', icono: '🧾', ruta: '/compras/resumen', exacta: true },
+  { texto: 'Vitrina', icono: '🛍️', ruta: '/catalogo', exacta: false },
+  { texto: 'Mi canasta', icono: '🛒', ruta: '/compras', exacta: true },
+  { texto: 'Mi pedido', icono: '🧾', ruta: '/compras/resumen', exacta: true },
 ];
 
 function Navbar() {
