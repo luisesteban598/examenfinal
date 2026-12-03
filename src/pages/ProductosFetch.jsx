@@ -14,6 +14,7 @@ function ProductosFetch() {
   const [cargando, setCargando] = useState(true); // ¿está cargando?
   const [error, setError] = useState(null); // mensaje de error
   const [busqueda, setBusqueda] = useState(''); // texto del buscador
+  const [ordenPrecio, setOrdenPrecio] = useState('original');
 
   // ---------- ESTADO GLOBAL (Zustand) ----------
   const agregarProducto = useCarritoStore((state) => state.agregarProducto);
@@ -79,6 +80,12 @@ function ProductosFetch() {
   const productosFiltrados = productos.filter((p) =>
     normalizarTexto(p.titulo).includes(normalizarTexto(busqueda))
   );
+  const productosOrdenados = [...productosFiltrados];
+  if (ordenPrecio === 'ascendente') {
+    productosOrdenados.sort((a, b) => a.precio - b.precio);
+  } else if (ordenPrecio === 'descendente') {
+    productosOrdenados.sort((a, b) => b.precio - a.precio);
+  }
 
   // ---------- RENDER CONDICIONAL ----------
   if (cargando) {
@@ -109,6 +116,15 @@ function ProductosFetch() {
           value={busqueda}
           onChange={(e) => setBusqueda(e.target.value)}
         />
+        <select
+          className="buscador"
+          value={ordenPrecio}
+          onChange={(e) => setOrdenPrecio(e.target.value)}
+        >
+          <option value="original">Orden original</option>
+          <option value="ascendente">Precio: menor a mayor</option>
+          <option value="descendente">Precio: mayor a menor</option>
+        </select>
       </div>
 
       {productosFiltrados.length === 0 ? (
@@ -116,7 +132,7 @@ function ProductosFetch() {
       ) : (
         <div className="grilla">
           {/* Pintamos cada producto directamente aquí (sin props) */}
-          {productosFiltrados.map((producto) => (
+          {productosOrdenados.map((producto) => (
             <article key={producto.id} className="tarjeta">
               <div className="tarjeta__imagen">
                 <img src={producto.imagen} alt={producto.titulo} loading="lazy" />
