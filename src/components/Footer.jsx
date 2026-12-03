@@ -9,7 +9,7 @@ function Footer() {
   return (
     <footer className="footer">
       <p>
-        © {anio} Market SENA · Taller de React con Vite · ADSO
+        © {anio} · Luis Esteban Noriega · Ficha 3223899
       </p>
       <p className="footer__apis">
         Datos de prueba:{' '}
