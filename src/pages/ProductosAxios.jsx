@@ -83,6 +83,15 @@ function ProductosAxios() {
           value={busqueda}
           onChange={(e) => setBusqueda(e.target.value)}
         />
+        {busqueda && (
+          <button
+            type="button"
+            className="btn btn--peligro"
+            onClick={() => setBusqueda('')}
+          >
+            Limpiar búsqueda
+          </button>
+        )}
         <select
           className="buscador"
           value={ordenPrecio}
