@@ -16,6 +16,7 @@ function ProductosAxios() {
   const [error, setError] = useState(null);
   const [busqueda, setBusqueda] = useState('');
   const [ordenPrecio, setOrdenPrecio] = useState('original');
+  const [intento, setIntento] = useState(0);
   // ---------- ESTADO GLOBAL (Zustand) ----------
   const agregarProducto = useCarritoStore((state) => state.agregarProducto);
 
@@ -57,7 +58,7 @@ function ProductosAxios() {
 
     // Limpieza: cancelamos la petición si se desmonta el componente
     return () => controlador.abort();
-  }, []);
+  }, [intento]);
 
   const productosFiltrados = productos.filter((producto) =>
     normalizarTexto(producto.titulo).includes(normalizarTexto(busqueda))
@@ -113,7 +114,16 @@ function ProductosAxios() {
           Cargando alimentos con Axios...
         </div>
       ) : error ? (
-        <div className="estado estado--error">⚠️ {error}</div>
+        <div className="estado estado--error" role="alert">
+          <p>⚠️ {error}</p>
+          <button
+            type="button"
+            className="btn btn--primario"
+            onClick={() => setIntento((actual) => actual + 1)}
+          >
+            Reintentar
+          </button>
+        </div>
       ) : productosFiltrados.length === 0 ? (
         <p className="estado">
           No hay alimentos que coincidan con "{busqueda}".
