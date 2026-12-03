@@ -45,10 +45,9 @@ function ProductosFetch() {
         // 3. Convertimos el cuerpo de la respuesta a JSON
         const datos = await respuesta.json();
 
-        // 4. NORMALIZAMOS: dejamos los datos con nuestros propios
-        //    nombres en español. El prefijo "fetch-" evita que el id
-        //    choque con los productos cargados con Axios en el carrito.
-        const normalizados = datos.map((p) => ({
+        // DummyJSON envuelve la lista en la propiedad "products".
+        // Normalizamos los datos con nuestros propios nombres en español.
+        const normalizados = datos.products.map((p) => ({
           id: `fetch-${p.id}`,
           titulo: p.title,
           precio: p.price,
