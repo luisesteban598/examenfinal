@@ -367,6 +367,12 @@ select:focus-visible {
   outline: none;
 }
 
+.catalogo__conteo {
+  color: var(--gris-600);
+  font-size: 0.9rem;
+  margin-left: auto;
+}
+
 /* Grilla responsiva de productos con CSS Grid */
 .grilla {
   display: grid;

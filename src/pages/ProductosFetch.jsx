@@ -125,6 +125,9 @@ function ProductosFetch() {
           <option value="ascendente">Precio: menor a mayor</option>
           <option value="descendente">Precio: mayor a menor</option>
         </select>
+        <p className="catalogo__conteo" aria-live="polite">
+          Mostrando {productosOrdenados.length} de {productos.length} alimentos
+        </p>
       </div>
 
       {productosFiltrados.length === 0 ? (
