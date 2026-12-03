@@ -15,6 +15,7 @@ function ProductosAxios() {
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState(null);
   const [busqueda, setBusqueda] = useState('');
+  const [ordenPrecio, setOrdenPrecio] = useState('original');
   // ---------- ESTADO GLOBAL (Zustand) ----------
   const agregarProducto = useCarritoStore((state) => state.agregarProducto);
 
@@ -61,6 +62,12 @@ function ProductosAxios() {
   const productosFiltrados = productos.filter((producto) =>
     normalizarTexto(producto.titulo).includes(normalizarTexto(busqueda))
   );
+  const productosOrdenados = [...productosFiltrados];
+  if (ordenPrecio === 'ascendente') {
+    productosOrdenados.sort((a, b) => a.precio - b.precio);
+  } else if (ordenPrecio === 'descendente') {
+    productosOrdenados.sort((a, b) => b.precio - a.precio);
+  }
 
   return (
     <div>
@@ -76,6 +83,15 @@ function ProductosAxios() {
           value={busqueda}
           onChange={(e) => setBusqueda(e.target.value)}
         />
+        <select
+          className="buscador"
+          value={ordenPrecio}
+          onChange={(e) => setOrdenPrecio(e.target.value)}
+        >
+          <option value="original">Orden original</option>
+          <option value="ascendente">Precio: menor a mayor</option>
+          <option value="descendente">Precio: mayor a menor</option>
+        </select>
       </div>
 
       {/* Render condicional con operadores ternarios */}
@@ -92,7 +108,7 @@ function ProductosAxios() {
         </p>
       ) : (
         <div className="grilla">
-          {productosFiltrados.map((producto) => (
+          {productosOrdenados.map((producto) => (
             <article key={producto.id} className="tarjeta">
               <div className="tarjeta__imagen">
                 <img src={producto.imagen} alt={producto.titulo} loading="lazy" />
