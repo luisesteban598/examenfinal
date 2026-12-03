@@ -1,10 +1,12 @@
 
 import { useState, useEffect } from 'react';
 
+import {
+  DUMMYJSON_BASE_URL,
+  ENDPOINT_PRODUCTOS_ALIMENTOS,
+} from '../services/apiDummy.js';
 import { useCarritoStore } from '../store/useCarritoStore.js';
 import { formatearPrecio } from '../utils/formato.js';
-
-const URL_FAKESTORE = 'https://fakestoreapi.com/products';
 
 function ProductosFetch() {
   // ---------- ESTADOS LOCALES ----------
@@ -28,9 +30,12 @@ function ProductosFetch() {
         setCargando(true);
 
         // 1. Hacemos la petición
-        const respuesta = await fetch(URL_FAKESTORE, {
-          signal: controlador.signal,
-        });
+        const respuesta = await fetch(
+          `${DUMMYJSON_BASE_URL}${ENDPOINT_PRODUCTOS_ALIMENTOS}`,
+          {
+            signal: controlador.signal,
+          }
+        );
 
         // 2. fetch NO lanza error con 404/500: hay que revisarlo a mano
         if (!respuesta.ok) {
@@ -41,14 +46,14 @@ function ProductosFetch() {
         const datos = await respuesta.json();
 
         // 4. NORMALIZAMOS: dejamos los datos con nuestros propios
-        //    nombres en español. El prefijo "fs-" evita que el id
-        //    choque con los productos de DummyJSON en el carrito.
+        //    nombres en español. El prefijo "fetch-" evita que el id
+        //    choque con los productos cargados con Axios en el carrito.
         const normalizados = datos.map((p) => ({
-          id: `fs-${p.id}`,
+          id: `fetch-${p.id}`,
           titulo: p.title,
           precio: p.price,
-          imagen: p.image,
-          categoria: p.category,
+          imagen: p.thumbnail,
+          categoria: 'Alimentos',
         }));
 
         setProductos(normalizados);
@@ -81,7 +86,7 @@ function ProductosFetch() {
     return (
       <div className="estado estado--cargando">
         <span className="spinner" aria-hidden="true"></span>
-        Cargando productos con fetch...
+        Cargando alimentos con fetch...
       </div>
     );
   }
@@ -94,7 +99,7 @@ function ProductosFetch() {
     <div>
       <div className="catalogo__barra">
         <h2 className="catalogo__titulo">
-          FakeStoreAPI <span className="etiqueta">fetch</span>
+          Productos de mercado <span className="etiqueta">fetch</span>
         </h2>
 
         {/* Input CONTROLADO: su valor vive en el estado "busqueda" */}
