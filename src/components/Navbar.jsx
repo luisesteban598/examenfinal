@@ -1,14 +1,4 @@
-// ============================================================
-// Navbar.jsx — BARRA DE NAVEGACIÓN (componente estático)
-// 4 botones que cambian de ruta usando el hook useNavigate.
-//
-// ¿Por qué botones y no <Link>?
-//  useNavigate permite navegar desde CÓDIGO (un onClick, después
-//  de guardar un formulario, etc.). Aquí lo practicamos con botones.
-//
-// useLocation nos dice en qué URL estamos para marcar el botón
-// activo con una clase CSS (estado visual "activo").
-// ============================================================
+
 import { useNavigate, useLocation } from 'react-router-dom';
 
 // Arreglo de configuración: así no repetimos 4 veces el mismo botón.
