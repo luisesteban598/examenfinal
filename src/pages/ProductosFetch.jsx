@@ -15,6 +15,7 @@ function ProductosFetch() {
   const [error, setError] = useState(null); // mensaje de error
   const [busqueda, setBusqueda] = useState(''); // texto del buscador
   const [ordenPrecio, setOrdenPrecio] = useState('original');
+  const [intento, setIntento] = useState(0);
 
   // ---------- ESTADO GLOBAL (Zustand) ----------
   const agregarProducto = useCarritoStore((state) => state.agregarProducto);
@@ -73,7 +74,7 @@ function ProductosFetch() {
 
     // FUNCIÓN DE LIMPIEZA: se ejecuta al desmontar el componente
     return () => controlador.abort();
-  }, []);
+  }, [intento]);
 
   // ---------- FILTRO DEL BUSCADOR ----------
   // No necesita otro estado: se calcula en cada render.
@@ -98,7 +99,18 @@ function ProductosFetch() {
   }
 
   if (error) {
-    return <div className="estado estado--error">⚠️ {error}</div>;
+    return (
+      <div className="estado estado--error" role="alert">
+        <p>⚠️ {error}</p>
+        <button
+          type="button"
+          className="btn btn--primario"
+          onClick={() => setIntento((actual) => actual + 1)}
+        >
+          Reintentar
+        </button>
+      </div>
+    );
   }
 
   return (
