@@ -8,7 +8,7 @@ export const useCarritoStore = create((set) => ({
   // ---------------- ESTADO ----------------
   productos: [],
 
-  // ---------------- ACCIONES ----------------
+  // ACCIONE
 
   // AGREGAR: si el producto ya está, sube su cantidad; si no, lo
   // añade con cantidad 1.

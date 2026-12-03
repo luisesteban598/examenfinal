@@ -16,17 +16,20 @@ function SectionCatalogo() {
       {/* Rutas internas de la sección.
           NavLink agrega automáticamente la clase "active" a la pestaña
           de la ruta actual. "end" evita que /catalogo quede activo
-          cuando estamos en /catalogo/axios. */}
+          cuando estamos en rutas internas del catálogo. */}
       <div className="pestanas">
         <NavLink to="/catalogo" end className="pestanas__item">
-          Cargados con fetch
+          FakeStoreAPI (fetch)
         </NavLink>
-        <NavLink to="/catalogo/axios" className="pestanas__item">
-          Cargados con Axios
+        <NavLink to="/catalogo/axios" end className="pestanas__item">
+          DummyJSON (todos)
+        </NavLink>
+        <NavLink to="/catalogo/axios/alimentos" className="pestanas__item">
+          DummyJSON (alimentos)
         </NavLink>
       </div>
 
-      {/* Aquí aparece ProductosFetch o ProductosAxios */}
+      {/* Aquí aparece el catálogo correspondiente a la pestaña seleccionada */}
       <div className="seccion__contenido">
         <Outlet />
       </div>

@@ -2,8 +2,7 @@
 import { useState, useEffect } from 'react';
 
 import {
-  DUMMYJSON_BASE_URL,
-  ENDPOINT_PRODUCTOS_ALIMENTOS,
+  FAKESTORE_BASE_URL,
 } from '../services/apiDummy.js';
 import { useCarritoStore } from '../store/useCarritoStore.js';
 import { formatearPrecio, normalizarTexto } from '../utils/formato.js';
@@ -32,12 +31,9 @@ function ProductosFetch() {
         setCargando(true);
 
         // 1. Hacemos la petición
-        const respuesta = await fetch(
-          `${DUMMYJSON_BASE_URL}${ENDPOINT_PRODUCTOS_ALIMENTOS}`,
-          {
-            signal: controlador.signal,
-          }
-        );
+        const respuesta = await fetch(`${FAKESTORE_BASE_URL}/products`, {
+          signal: controlador.signal,
+        });
 
         // 2. fetch NO lanza error con 404/500: hay que revisarlo a mano
         if (!respuesta.ok) {
@@ -47,14 +43,12 @@ function ProductosFetch() {
         // 3. Convertimos el cuerpo de la respuesta a JSON
         const datos = await respuesta.json();
 
-        // DummyJSON envuelve la lista en la propiedad "products".
-        // Normalizamos los datos con nuestros propios nombres en español.
-        const normalizados = datos.products.map((p) => ({
+        const normalizados = datos.map((p) => ({
           id: `fetch-${p.id}`,
           titulo: p.title,
           precio: p.price,
-          imagen: p.thumbnail,
-          categoria: 'Alimentos',
+          imagen: p.image,
+          categoria: p.category,
         }));
 
         setProductos(normalizados);
@@ -93,7 +87,7 @@ function ProductosFetch() {
     return (
       <div className="estado estado--cargando">
         <span className="spinner" aria-hidden="true"></span>
-        Cargando alimentos con fetch...
+        Cargando productos de FakeStoreAPI con fetch...
       </div>
     );
   }
@@ -117,7 +111,7 @@ function ProductosFetch() {
     <div>
       <div className="catalogo__barra">
         <h2 className="catalogo__titulo">
-          Productos de mercado <span className="etiqueta">fetch</span>
+          Productos de FakeStoreAPI <span className="etiqueta">fetch</span>
         </h2>
 
         {/* Input CONTROLADO: su valor vive en el estado "busqueda" */}

@@ -12,6 +12,7 @@ import SectionCompras from './sections/SectionCompras.jsx';
 import Inicio from './pages/Inicio.jsx';
 import ProductosFetch from './pages/ProductosFetch.jsx';
 import ProductosAxios from './pages/ProductosAxios.jsx';
+import { ENDPOINT_PRODUCTOS_ALIMENTOS } from './services/apiDummy.js';
 import Carrito from './pages/Carrito.jsx';
 import Resumen from './pages/Resumen.jsx';
 import NoEncontrado from './pages/NoEncontrado.jsx';
@@ -28,6 +29,16 @@ function App() {
         <Route path="catalogo" element={<SectionCatalogo />}>
           <Route index element={<ProductosFetch />} />
           <Route path="axios" element={<ProductosAxios />} />
+          <Route
+            path="axios/alimentos"
+            element={
+              <ProductosAxios
+                endpoint={ENDPOINT_PRODUCTOS_ALIMENTOS}
+                titulo="Productos de alimentos"
+                categoriaPorDefecto="Alimentos"
+              />
+            }
+          />
         </Route>
 
         {/* SECTION 2: COMPRAS */}

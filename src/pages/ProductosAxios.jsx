@@ -4,12 +4,16 @@ import axios from 'axios';
 
 import {
   apiDummy,
-  ENDPOINT_PRODUCTOS_ALIMENTOS,
+  ENDPOINT_PRODUCTOS_DUMMYJSON,
 } from '../services/apiDummy.js';
 import { useCarritoStore } from '../store/useCarritoStore.js';
 import { formatearPrecio, normalizarTexto } from '../utils/formato.js';
 
-function ProductosAxios() {
+function ProductosAxios({
+  endpoint = ENDPOINT_PRODUCTOS_DUMMYJSON,
+  titulo = 'Productos de DummyJSON',
+  categoriaPorDefecto,
+} = {}) {
   //ESTADOS LOCALES 
   const [productos, setProductos] = useState([]);
   const [cargando, setCargando] = useState(true);
@@ -29,7 +33,7 @@ function ProductosAxios() {
         setCargando(true);
 
         // Axios: la respuesta ya viene convertida en "data"
-        const respuesta = await apiDummy.get(ENDPOINT_PRODUCTOS_ALIMENTOS, {
+        const respuesta = await apiDummy.get(endpoint, {
           signal: controlador.signal,
         });
 
@@ -39,7 +43,7 @@ function ProductosAxios() {
           titulo: p.title,
           precio: p.price,
           imagen: p.thumbnail,
-          categoria: 'Alimentos',
+          categoria: categoriaPorDefecto ?? p.category,
         }));
 
         setProductos(normalizados);
@@ -74,13 +78,13 @@ function ProductosAxios() {
     <div>
       <div className="catalogo__barra">
         <h2 className="catalogo__titulo">
-          Productos de mercado{' '}
+          {titulo}{' '}
           <span className="etiqueta etiqueta--axios">Axios</span>
         </h2>
         <input
           type="search"
           className="buscador"
-          placeholder="Buscar alimento..."
+          placeholder="Buscar producto..."
           value={busqueda}
           onChange={(e) => setBusqueda(e.target.value)}
         />
@@ -111,7 +115,7 @@ function ProductosAxios() {
       {cargando ? (
         <div className="estado estado--cargando">
           <span className="spinner" aria-hidden="true"></span>
-          Cargando alimentos con Axios...
+          Cargando productos de DummyJSON con Axios...
         </div>
       ) : error ? (
         <div className="estado estado--error" role="alert">

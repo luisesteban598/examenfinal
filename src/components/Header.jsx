@@ -28,7 +28,7 @@ function Header() {
         <img src={logo} alt="Logo de Fruti Valle" className="header__logo" />
         <div>
           <h1 className="header__titulo">Fruti Valle</h1>
-          <p className="header__lema">Tu mercado en línea hecho con React</p>
+          <p className="header__lema">Tu mercado en línea </p>
         </div>
       </div>
 
