@@ -1,16 +1,4 @@
-// ============================================================
-// ProductosAxios.jsx — CONSUMO DE API CON AXIOS
-// Ruta: /catalogo/axios (hija de SectionCatalogo)
-// API libre: DummyJSON -> https://dummyjson.com/products
-//
-// Diferencias de Axios frente a fetch:
-//  - Convierte la respuesta a JSON automáticamente (res.data).
-//  - Lanza error solo con códigos 4xx/5xx (no hay que revisar .ok).
-//  - Permite una instancia con baseURL (ver services/apiDummy.js).
-//
-// Extra: un <select> de categorías con useState; cada vez que
-// cambia, useEffect vuelve a pedir datos (dependencia [categoria]).
-// ============================================================
+
 import { useState, useEffect } from 'react';
 import axios from 'axios';
 

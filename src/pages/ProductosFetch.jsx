@@ -1,13 +1,4 @@
-// ============================================================
-// ProductosFetch.jsx — CONSUMO DE API CON FETCH
-// Ruta: /catalogo (index de SectionCatalogo)
-// API libre: FakeStoreAPI  -> https://fakestoreapi.com/products
-//
-// Hooks usados:
-//  - useState  : guardar productos, estado de carga, error y búsqueda.
-//  - useEffect : pedir los datos UNA sola vez al montar el componente.
-//  - useCarritoStore (Zustand): agregar productos al carrito global.
-// ============================================================
+
 import { useState, useEffect } from 'react';
 
 import { useCarritoStore } from '../store/useCarritoStore.js';

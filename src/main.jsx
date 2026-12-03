@@ -1,9 +1,4 @@
-// ============================================================
-// main.jsx — PUNTO DE ENTRADA
-// 1. Crea la raíz de React dentro de <div id="root"> (index.html).
-// 2. Envuelve la app con <BrowserRouter> para habilitar las rutas.
-// 3. Importa los estilos globales (CSS puro).
-// ============================================================
+
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';

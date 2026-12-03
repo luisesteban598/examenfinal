@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" role="img" aria-labelledby="title">
+  <title id="title">Catalogo de productos Fruti Valle</title>
+  <rect width="1200" height="360" fill="#CCFBF1"/>
+  <circle cx="1040" cy="70" r="180" fill="#FBBF24" opacity=".35"/>
+  <circle cx="140" cy="320" r="220" fill="#14B8A6" opacity=".18"/>
+  <g transform="translate(180 55)">
+    <rect x="0" y="85" width="280" height="160" rx="18" fill="#FFFFFF" stroke="#0F766E" stroke-width="12"/>
+    <path d="M70 85L140 20L210 85" fill="#F97316" stroke="#0F766E" stroke-width="12" stroke-linejoin="round"/>
+    <circle cx="140" cy="170" r="48" fill="#FBBF24"/>
+    <path d="M140 122c-8 30 4 62 38 86" fill="none" stroke="#EA580C" stroke-width="12" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(610 70)">
+    <rect x="0" y="35" width="360" height="210" rx="24" fill="#134E4A"/>
+    <text x="180" y="115" fill="#FFFFFF" font-family="Segoe UI, Arial" font-size="44" font-weight="700" text-anchor="middle">Fruti Valle</text>
+    <text x="180" y="170" fill="#CCFBF1" font-family="Segoe UI, Arial" font-size="28" text-anchor="middle">Catalogo Fresco</text>
+  </g>
+</svg>

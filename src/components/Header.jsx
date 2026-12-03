@@ -1,13 +1,4 @@
-// ============================================================
-// Header.jsx — ENCABEZADO (componente estático)
-// Muestra logo, nombre de la tienda y un contador del carrito.
-//
-// Conceptos:
-//  - Importar una imagen local (Vite la procesa como URL).
-//  - Leer el estado GLOBAL de Zustand SIN props.
-//  - useEffect para un "efecto secundario": cambiar el título
-//    de la pestaña del navegador cada vez que cambia el carrito.
-// ============================================================
+
 import { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 

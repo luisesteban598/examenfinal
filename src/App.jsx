@@ -1,18 +1,4 @@
-// ============================================================
-// App.jsx — MAPA DE RUTAS DE LA APLICACIÓN
-//
-//  /                     -> Layout (Header + Navbar + Outlet + Footer)
-//  ├─ (index)            -> Inicio
-//  ├─ /catalogo          -> SectionCatalogo  (Section 1, tiene <Outlet/>)
-//  │   ├─ (index)        -> ProductosFetch   (API con fetch)
-//  │   └─ /catalogo/axios-> ProductosAxios   (API con Axios)
-//  ├─ /compras           -> SectionCompras   (Section 2, tiene <Outlet/>)
-//  │   ├─ (index)        -> Carrito          (Zustand)
-//  │   └─ /compras/resumen -> Resumen        (Zustand)
-//  └─ *                  -> NoEncontrado (404)
-//
-// Las rutas "hijas" se pintan dentro del <Outlet/> de su ruta "padre".
-// ============================================================
+
 import { Routes, Route } from 'react-router-dom';
 
 // Layout general (estructura estática de la página)

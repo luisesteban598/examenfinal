@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" role="img" aria-labelledby="title">
+  <title id="title">Carrito de compras Fruti Valle</title>
+  <rect width="1200" height="360" fill="#FFF7ED"/>
+  <circle cx="1080" cy="300" r="210" fill="#F97316" opacity=".18"/>
+  <circle cx="100" cy="45" r="170" fill="#14B8A6" opacity=".16"/>
+  <g transform="translate(180 45)">
+    <path d="M40 75h80l55 155h255l65-115H170" fill="none" stroke="#0F766E" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="220" cy="270" r="28" fill="#134E4A"/>
+    <circle cx="420" cy="270" r="28" fill="#134E4A"/>
+    <circle cx="260" cy="145" r="48" fill="#F97316"/>
+    <circle cx="350" cy="145" r="48" fill="#FBBF24"/>
+  </g>
+  <g transform="translate(610 70)">
+    <rect x="0" y="35" width="360" height="210" rx="24" fill="#EA580C"/>
+    <text x="180" y="115" fill="#FFFFFF" font-family="Segoe UI, Arial" font-size="44" font-weight="700" text-anchor="middle">Mi Canasta</text>
+    <text x="180" y="170" fill="#FFF7ED" font-family="Segoe UI, Arial" font-size="28" text-anchor="middle">Agrega y compra</text>
+  </g>
+</svg>
