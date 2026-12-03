@@ -6,7 +6,7 @@ import {
   ENDPOINT_PRODUCTOS_ALIMENTOS,
 } from '../services/apiDummy.js';
 import { useCarritoStore } from '../store/useCarritoStore.js';
-import { formatearPrecio } from '../utils/formato.js';
+import { formatearPrecio, normalizarTexto } from '../utils/formato.js';
 
 function ProductosFetch() {
   // ---------- ESTADOS LOCALES ----------
@@ -77,7 +77,7 @@ function ProductosFetch() {
   // ---------- FILTRO DEL BUSCADOR ----------
   // No necesita otro estado: se calcula en cada render.
   const productosFiltrados = productos.filter((p) =>
-    p.titulo.toLowerCase().includes(busqueda.toLowerCase())
+    normalizarTexto(p.titulo).includes(normalizarTexto(busqueda))
   );
 
   // ---------- RENDER CONDICIONAL ----------
