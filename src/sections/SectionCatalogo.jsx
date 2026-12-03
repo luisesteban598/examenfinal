@@ -1,12 +1,4 @@
-// ============================================================
-// SectionCatalogo.jsx — SECTION 1
-// Es una ruta PADRE (/catalogo). Tiene:
-//  - Una imagen de portada (banner) importada desde /assets.
-//  - Pestañas con <NavLink> hacia sus rutas HIJAS.
-//  - Un <Outlet/> donde se pinta la hija activa:
-//      /catalogo        -> ProductosFetch
-//      /catalogo/axios  -> ProductosAxios
-// ============================================================
+
 import { NavLink, Outlet } from 'react-router-dom';
 
 import banner from '../assets/banner-catalogo.svg';
